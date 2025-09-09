@@ -1,0 +1,241 @@
+import type { FilmStock, Developer, Recipe } from '../types';
+
+export const filmStocks: FilmStock[] = [
+  // B&W
+  { id: 'tri-x-400', name: 'Tri-X 400', brand: 'Kodak', type: 'B&W', formats: ['35mm', '120mm'] },
+  { id: 'hp5-plus', name: 'HP5 Plus', brand: 'Ilford', type: 'B&W', formats: ['35mm', '120mm'] },
+  { id: 'delta-400', name: 'Delta 400', brand: 'Ilford', type: 'B&W', formats: ['35mm', '120mm'] },
+  { id: 't-max-100', name: 'T-MAX 100', brand: 'Kodak', type: 'B&W', formats: ['35mm', '120mm'] },
+  { id: 'fp4-plus', name: 'FP4 Plus', brand: 'Ilford', type: 'B&W', formats: ['35mm', '120mm'] },
+
+  // C-41 (Color Negative)
+  { id: 'portra-400', name: 'Portra 400', brand: 'Kodak', type: 'Color Negative', formats: ['35mm', '120mm'] },
+  { id: 'pro-400h', name: 'Pro 400H', brand: 'Fujifilm', type: 'Color Negative', formats: ['35mm', '120mm'] },
+  { id: 'cinestill-800t', name: 'CineStill 800T', brand: 'CineStill', type: 'Color Negative', formats: ['35mm', '120mm'] },
+  { id: 'gold-200', name: 'Gold 200', brand: 'Kodak', type: 'Color Negative', formats: ['35mm'] },
+  { id: 'superia-400', name: 'Superia X-TRA 400', brand: 'Fujifilm', type: 'Color Negative', formats: ['35mm'] },
+
+  // E-6 (Color Reversal / Slide)
+  { id: 'ektachrome-e100', name: 'Ektachrome E100', brand: 'Kodak', type: 'Color Reversal', formats: ['35mm', '120mm'] },
+  { id: 'velvia-50', name: 'Velvia 50', brand: 'Fujifilm', type: 'Color Reversal', formats: ['35mm', '120mm'] },
+  { id: 'provia-100f', name: 'Provia 100F', brand: 'Fujifilm', type: 'Color Reversal', formats: ['35mm', '120mm'] },
+
+  // ECN-2 (Cinema)
+  { id: 'vision3-50d', name: 'Vision3 50D', brand: 'Kodak', type: 'Cinema', formats: ['35mm'] },
+  { id: 'vision3-250d', name: 'Vision3 250D', brand: 'Kodak', type: 'Cinema', formats: ['35mm'] },
+  { id: 'vision3-500t', name: 'Vision3 500T', brand: 'Kodak', type: 'Cinema', formats: ['35mm'] },
+];
+
+export const developers: Developer[] = [
+  // B&W
+  { id: 'd-76', name: 'D-76', brand: 'Kodak', process: 'B&W' },
+  { id: 'id-11', name: 'ID-11', brand: 'Ilford', process: 'B&W' },
+  { id: 'rodinal', name: 'Rodinal', brand: 'Adox', process: 'B&W' },
+  { id: 'xtol', name: 'Xtol', brand: 'Kodak', process: 'B&W' },
+  { id: 'hc-110', name: 'HC-110', brand: 'Kodak', process: 'B&W' },
+  
+  // Color
+  { id: 'c-41', name: 'C-41 Kit', brand: 'Generic', process: 'C-41' },
+  { id: 'e-6', name: 'E-6 Kit', brand: 'Generic', process: 'E-6' },
+  { id: 'ecn-2', name: 'ECN-2 Kit', brand: 'Generic', process: 'ECN-2' },
+];
+
+export const recipes: Recipe[] = [
+  // B&W Recipes
+  {
+    id: 'tri-x-d76-35',
+    name: 'Kodak Tri-X 400 in D-76 (Stock)',
+    filmStock: 'Tri-X 400',
+    developer: 'D-76',
+    format: '35mm',
+    process: 'B&W',
+    author: 'Kodak Official',
+    description: 'A classic combination known for its beautiful grain and tonality. Standard development at 20°C/68°F.',
+    isFavorite: false,
+    steps: [
+      { name: 'Pre-Soak', duration: 60, notes: 'Use plain water.' },
+      { name: 'Developer', duration: 450, notes: 'Agitate for the first 30s, then 10s every minute.' },
+      { name: 'Stop Bath', duration: 30, notes: 'Standard stop bath solution.' },
+      { name: 'Fixer', duration: 300, notes: 'Standard rapid fixer.' },
+      { name: 'Wash', duration: 600, notes: 'Rinse under running water.' },
+      { name: 'Final Rinse', duration: 60, notes: 'Use Photo-Flo or similar wetting agent.' },
+    ],
+  },
+  {
+    id: 'hp5-id11-120',
+    name: 'Ilford HP5+ in ID-11 (1+1)',
+    filmStock: 'HP5 Plus',
+    developer: 'ID-11',
+    format: '120mm',
+    process: 'B&W',
+    author: 'Ilford Official',
+    description: 'A highly flexible combination, great for pushing and pulling. This is for a 1+1 dilution at 20°C/68°F.',
+    isFavorite: false,
+    steps: [
+      { name: 'Developer', duration: 780, notes: '1+1 Dilution. Agitate for the first minute, then 4 inversions every minute.' },
+      { name: 'Stop Bath', duration: 30, notes: 'Standard stop bath solution.' },
+      { name: 'Fixer', duration: 300, notes: 'Standard rapid fixer.' },
+      { name: 'Wash', duration: 600, notes: 'Ilford wash method: fill, agitate 5 times, drain. Repeat with 10, then 20 agitations.' },
+      { name: 'Final Rinse', duration: 60, notes: 'Use Ilfotol or similar wetting agent.' },
+    ],
+  },
+  {
+    id: 'hp5-thornton-2bath-35',
+    name: 'Barry Thornton Two-Bath (HP5+)',
+    filmStock: 'HP5 Plus',
+    developer: 'Two-Bath Formula',
+    format: '35mm',
+    process: 'B&W',
+    author: 'Barry Thornton',
+    description: 'Compensating developer for controlling high-contrast scenes. Provides fine grain and excellent shadow detail.',
+    isFavorite: false,
+    steps: [
+      { name: 'Bath A (Developer)', duration: 240, notes: 'Minimal agitation: 30s initial, then stand.' },
+      { name: 'Bath B (Activator)', duration: 240, notes: 'Stand development, no agitation.' },
+      { name: 'Stop Bath', duration: 30, notes: 'Standard stop bath solution.' },
+      { name: 'Fixer', duration: 300, notes: 'Standard rapid fixer.' },
+      { name: 'Wash', duration: 600, notes: 'Rinse under running water.' },
+      { name: 'Final Rinse', duration: 60, notes: 'Use a wetting agent.' },
+    ],
+  },
+  {
+    id: 'tmax100-xtol-35',
+    name: 'Kodak T-MAX 100 in Xtol (Stock)',
+    filmStock: 'T-MAX 100',
+    developer: 'Xtol',
+    format: '35mm',
+    process: 'B&W',
+    author: 'Kodak Official',
+    description: 'Fine grain and high sharpness. Stock solution at 20°C/68°F.',
+    isFavorite: false,
+    steps: [
+        { name: 'Developer', duration: 360, notes: 'Agitate for first 30s, then 5s every 30s.' },
+        { name: 'Stop Bath', duration: 30 },
+        { name: 'Fixer', duration: 300 },
+        { name: 'Wash', duration: 600 },
+        { name: 'Final Rinse', duration: 60 },
+    ],
+  },
+  {
+    id: 'fp4-rodinal-120',
+    name: 'Ilford FP4+ in Rodinal (1+50)',
+    filmStock: 'FP4 Plus',
+    developer: 'Rodinal',
+    format: '120mm',
+    process: 'B&W',
+    author: 'Community',
+    description: 'Classic sharp look with pronounced grain. 1+50 dilution at 20°C/68°F.',
+    isFavorite: false,
+    steps: [
+        { name: 'Developer', duration: 660, notes: 'Minimal agitation: 30s initial, then 2 inversions every minute.' },
+        { name: 'Stop Bath', duration: 60 },
+        { name: 'Fixer', duration: 360 },
+        { name: 'Wash', duration: 600 },
+        { name: 'Final Rinse', duration: 60 },
+    ],
+  },
+
+  // C-41 Recipes
+  {
+    id: 'portra-400-c41',
+    name: 'Kodak Portra 400 (C-41)',
+    filmStock: 'Portra 400',
+    developer: 'C-41 Kit',
+    format: '35mm',
+    process: 'C-41',
+    author: 'Standard Process',
+    description: 'Standard C-41 process for color negative film. Temperature control is critical (38°C/100°F).',
+    isFavorite: false,
+    steps: [
+      { name: 'Developer', duration: 210, notes: 'Maintain temperature at 38°C ±0.2°C.' },
+      { name: 'Blix', duration: 390, notes: 'Bleach and Fixer combined. Maintain temperature.' },
+      { name: 'Wash', duration: 180, notes: 'Rinse with water at a similar temperature.' },
+      { name: 'Stabilizer', duration: 60, notes: 'Final stabilizer bath.' },
+    ],
+  },
+  {
+    id: 'cinestill-800t-c41',
+    name: 'CineStill 800T (C-41)',
+    filmStock: 'CineStill 800T',
+    developer: 'C-41 Kit',
+    format: '120mm',
+    process: 'C-41',
+    author: 'Standard Process',
+    description: 'Standard C-41 process. Be careful with the delicate emulsion of CineStill films.',
+    isFavorite: false,
+    steps: [
+      { name: 'Developer', duration: 210, notes: 'Maintain temperature at 38°C ±0.2°C.' },
+      { name: 'Blix', duration: 480, notes: 'Slightly longer blix time is often recommended.' },
+      { name: 'Wash', duration: 180, notes: 'Rinse with water at a similar temperature.' },
+      { name: 'Stabilizer', duration: 60, notes: 'Final stabilizer bath.' },
+    ],
+  },
+  
+  // E-6 Recipes
+  {
+    id: 'e100-e6',
+    name: 'Kodak Ektachrome E100 (E-6)',
+    filmStock: 'Ektachrome E100',
+    developer: 'E-6 Kit',
+    format: '35mm',
+    process: 'E-6',
+    author: 'Standard Process',
+    description: 'Standard E-6 process for slide film. Temperature control is critical (38°C/100°F).',
+    isFavorite: false,
+    steps: [
+      { name: 'First Developer', duration: 390, notes: 'Maintain 38°C. This step is B&W development.' },
+      { name: 'First Wash', duration: 120 },
+      { name: 'Reversal Bath', duration: 120 },
+      { name: 'Color Developer', duration: 390, notes: 'Maintain 38°C.' },
+      { name: 'Pre-Bleach', duration: 120 },
+      { name: 'Bleach', duration: 420 },
+      { name: 'Fixer', duration: 240 },
+      { name: 'Final Wash', duration: 240 },
+      { name: 'Final Rinse', duration: 60 },
+    ],
+  },
+  {
+    id: 'velvia50-e6',
+    name: 'Fujifilm Velvia 50 (E-6)',
+    filmStock: 'Velvia 50',
+    developer: 'E-6 Kit',
+    format: '120mm',
+    process: 'E-6',
+    author: 'Standard Process',
+    description: 'E-6 process known for vibrant colors and high saturation. Strict temperature control required.',
+    isFavorite: false,
+    steps: [
+      { name: 'First Developer', duration: 390, notes: 'Maintain 38°C.' },
+      { name: 'First Wash', duration: 120 },
+      { name: 'Reversal Bath', duration: 120 },
+      { name: 'Color Developer', duration: 390, notes: 'Maintain 38°C.' },
+      { name: 'Pre-Bleach', duration: 120 },
+      { name: 'Bleach', duration: 420 },
+      { name: 'Fixer', duration: 240 },
+      { name: 'Final Wash', duration: 240 },
+      { name: 'Final Rinse', duration: 60 },
+    ],
+  },
+
+  // ECN-2 Recipes
+  {
+    id: 'vision3-500t-ecn2',
+    name: 'Kodak Vision3 500T (ECN-2)',
+    filmStock: 'Vision3 500T',
+    developer: 'ECN-2 Kit',
+    format: '35mm',
+    process: 'ECN-2',
+    author: 'Kodak Official',
+    description: 'ECN-2 process for cinema film. Requires removal of Remjet backing.',
+    isFavorite: false,
+    steps: [
+      { name: 'Pre-bath (Remjet Removal)', duration: 60, notes: 'Alkaline bath to soften remjet, followed by gentle scrub.' },
+      { name: 'Developer', duration: 180, notes: 'Maintain temperature at 41.1°C.' },
+      { name: 'Stop Bath', duration: 60 },
+      { name: 'Bleach', duration: 180 },
+      { name: 'Fixer', duration: 240 },
+      { name: 'Wash', duration: 180 },
+      { name: 'Final Rinse/Stabilizer', duration: 60 },
+    ],
+  },
+];
