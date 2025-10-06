@@ -5,6 +5,7 @@ import { useTimer } from '../hooks/useTimer';
 import { Icon } from '../components/Icon';
 import type { Recipe, DevelopmentStep, Process } from '../types';
 import { useWakeLock } from '../hooks/useWakeLock';
+import { useTheme } from '../contexts/ThemeContext';
 
 const formatTime = (totalSeconds: number): string => {
   const minutes = Math.floor(totalSeconds / 60);
@@ -36,7 +37,7 @@ const CircularProgress: React.FC<CircularProgressProps> = ({ seconds, duration, 
                     r={radius}
                     strokeWidth={strokeWidth}
                     stroke="currentColor"
-                    className="text-gray-200"
+                    className="text-gray-200 dark:text-dark-border"
                     fill="transparent"
                 />
             </svg>
@@ -65,7 +66,7 @@ const CircularProgress: React.FC<CircularProgressProps> = ({ seconds, duration, 
                 />
             </svg>
             <div className="relative flex flex-col items-center justify-center">
-                 <span className="font-mono text-7xl text-dark-text tracking-tight font-medium">
+                 <span className="font-mono text-7xl text-light-text dark:text-dark-text tracking-tight font-medium">
                     {formatTime(seconds)}
                  </span>
             </div>
@@ -98,10 +99,10 @@ const OverallProgress: React.FC<OverallProgressProps> = ({ recipe, currentStepIn
   return (
     <div className="w-full max-w-sm mt-8">
       <div className="flex justify-between items-center mb-1.5 text-xs">
-        <span className="text-muted-text uppercase tracking-wider font-medium">Overall Progress</span>
-        {nextStep && <span className="text-muted-text">Next: <span className="text-dark-text font-medium">{nextStep.name}</span></span>}
+        <span className="text-muted-text dark:text-dark-muted-text uppercase tracking-wider font-medium">Overall Progress</span>
+        {nextStep && <span className="text-muted-text dark:text-dark-muted-text">Next: <span className="text-light-text dark:text-dark-text font-medium">{nextStep.name}</span></span>}
       </div>
-      <div className="w-full bg-gray-200 rounded-full h-2">
+      <div className="w-full bg-gray-200 dark:bg-dark-border rounded-full h-2">
         <div
           className={`${progressClass} h-2 rounded-full`}
           style={{ width: `${progressPercentage}%`, transition: 'width 1s linear' }}
@@ -117,6 +118,7 @@ const DevelopmentProcess: React.FC = () => {
   const navigate = useNavigate();
   const [recipe, setRecipe] = useState<Recipe | null>(null);
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
+  const { isDarkroomMode, toggleDarkroomMode, setDarkroomMode } = useTheme();
 
   const { isSupported: wakeLockSupported, isLocked: isScreenLocked, request: requestWakeLock, release: releaseWakeLock } = useWakeLock();
 
@@ -143,9 +145,9 @@ const DevelopmentProcess: React.FC = () => {
     // B&W theme
     return {
         isColor: false,
-        progressClass: 'stroke-accent',
-        overallProgressClass: 'bg-accent',
-        buttonClass: 'bg-accent-blue/20 text-accent-blue border-accent-blue/20',
+        progressClass: 'stroke-light-text dark:stroke-dark-text',
+        overallProgressClass: 'bg-light-text dark:bg-dark-text',
+        buttonClass: 'bg-light-text/20 text-light-text border-light-text/20 dark:bg-dark-text/20 dark:text-dark-text dark:border-dark-text/20',
     };
   }, [isColorProcess]);
 
@@ -174,11 +176,13 @@ const DevelopmentProcess: React.FC = () => {
   }, [recipeId, recipes]);
 
   useEffect(() => {
+    // on unmount, ensure darkroom mode is turned off
     return () => {
+      setDarkroomMode(false);
       stopAlarm();
       releaseWakeLock();
     };
-  }, [stopAlarm, releaseWakeLock]);
+  }, [setDarkroomMode, stopAlarm, releaseWakeLock]);
 
   const currentStep: DevelopmentStep | undefined = recipe?.steps[currentStepIndex];
   const { time, isActive, start, pause, reset } = useTimer(currentStep?.duration ?? 0, handleStepFinish);
@@ -223,7 +227,7 @@ const DevelopmentProcess: React.FC = () => {
   if (!recipe || !currentStep) {
     return (
       <div className="text-center py-20">
-        <h2 className="text-2xl text-muted-text">Recipe not found.</h2>
+        <h2 className="text-2xl text-muted-text dark:text-dark-muted-text">Recipe not found.</h2>
         <Link to="/develop" className="mt-4 inline-block text-success hover:underline">
           Back to Development Guide
         </Link>
@@ -234,13 +238,15 @@ const DevelopmentProcess: React.FC = () => {
   const isLastStep = currentStepIndex >= recipe.steps.length - 1;
 
   return (
-    <div className="flex flex-col absolute inset-0 bg-light-bg text-dark-text">
+    <div className={`flex flex-col absolute inset-0 bg-light-bg dark:bg-dark-bg text-light-text dark:text-dark-text ${isDarkroomMode ? 'darkroom-mode' : ''}`}>
        <header className="flex items-center justify-between p-4 flex-shrink-0 process-page-header-safe">
-          <button onClick={() => navigate('/develop')} className="w-12 h-12 flex items-center justify-center rounded-full bg-card-bg hover:bg-white active:scale-95 transition-all border border-gray-200/80">
+          <button onClick={() => navigate('/develop')} className="w-12 h-12 flex items-center justify-center rounded-full bg-card-bg dark:bg-dark-card hover:bg-white dark:hover:bg-dark-border active:scale-95 transition-all border border-gray-200/80 dark:border-dark-border">
             <Icon name="arrow-left" className="w-6 h-6" />
           </button>
           <h1 className="text-xl font-semibold">{currentStep.name}</h1>
-          <div className="w-12"></div>
+          <button onClick={toggleDarkroomMode} className="w-12 h-12 flex items-center justify-center rounded-full bg-card-bg dark:bg-dark-card hover:bg-white dark:hover:bg-dark-border active:scale-95 transition-all border border-gray-200/80 dark:border-dark-border" aria-label="Toggle Darkroom Mode">
+            <Icon name="bulb" className="w-6 h-6" />
+          </button>
        </header>
        
       <main className="flex-grow flex flex-col items-center justify-center text-center p-4 overflow-y-auto">
@@ -261,7 +267,7 @@ const DevelopmentProcess: React.FC = () => {
         />
 
         <div className="w-full max-w-sm mt-4">
-            <p className="text-lg text-muted-text min-h-[2.25rem]">
+            <p className="text-lg text-muted-text dark:text-dark-muted-text min-h-[2.25rem]">
                 {isFinished ? `Step Complete!` : (currentStep.notes || `Agitate as required.`)}
             </p>
         </div>
@@ -271,10 +277,10 @@ const DevelopmentProcess: React.FC = () => {
         <div className="flex justify-center items-center gap-6">
             <button
               onClick={handleStartPause}
-              className={`w-24 h-24 rounded-full font-bold flex items-center justify-center transition-all duration-150 active:scale-95 border border-gray-200/80 ${
+              className={`w-24 h-24 rounded-full font-bold flex items-center justify-center transition-all duration-150 active:scale-95 border border-gray-200/80 dark:border-dark-border ${
                 isFinished 
-                ? 'bg-gray-100 text-muted-text cursor-not-allowed'
-                : `bg-card-bg`
+                ? 'bg-gray-100 dark:bg-dark-card text-muted-text dark:text-dark-muted-text cursor-not-allowed'
+                : `bg-card-bg dark:bg-dark-card`
               }`}
             >
               {isActive ? <Icon name="pause" className="w-10 h-10"/> : <Icon name="play" className="w-10 h-10"/>}

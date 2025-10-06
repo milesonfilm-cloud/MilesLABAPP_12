@@ -1,12 +1,12 @@
 // sw.js
 
-const CACHE_NAME = 'mileslab-offline-v49'; // Incremented version
+const CACHE_NAME = 'milesonfilm-offline-v1';
 const ASSETS_TO_CACHE = [
-  '/',
-  '/index.html',
-  '/index.tsx',
-  '/manifest.json',
-  '/logo.svg',
+  './',
+  './index.html',
+  './index.tsx',
+  './manifest.json',
+  './logo.svg',
 ];
 
 // On install, pre-cache the app shell

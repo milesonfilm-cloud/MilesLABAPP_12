@@ -2,16 +2,16 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="icon" type="image/svg+xml" href="logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" />
-    <title>MilesLAB</title>
-    <meta name="theme-color" content="#F5EEDC" />
+    <title>MilesOnFilm</title>
+    <meta name="theme-color" content="#111111" />
     <meta name="format-detection" content="telephone=no">
-    <link rel="manifest" href="/manifest.json" />
-    <link rel="apple-touch-icon" href="/logo.svg">
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="logo.svg">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="MilesLAB">
+    <meta name="apple-mobile-web-app-title" content="MilesOnFilm">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,7 +40,7 @@
          padding-bottom: var(--safe-bottom);
       }
       
-      body.darkroom-mode {
+      .darkroom-mode {
         background-color: #000000 !important;
       }
       .darkroom-mode * {
@@ -68,21 +68,15 @@
       .logo-retro-effect {
         font-family: 'Bebas Neue', sans-serif;
         letter-spacing: 0.05em;
-        color: #2C3E50; /* retro-navy */
-        text-shadow: 
-          1px 1px 0 #FDF6E3, /* retro-cream */
-          2px 2px 0 #FDF6E3,
-          3px 3px 0 #EC7063, /* lighter retro-red */
-          4px 4px 0 #EC7063,
-          5px 5px 0 #F4D03F, /* lighter retro-yellow */
-          6px 6px 0 #F4D03F,
-          7px 7px 0 #85C1E9, /* lighter retro-sky */
-          8px 8px 0 #85C1E9,
-          9px 9px 3px rgba(0,0,0,0.2);
+        color: #2C3E50;
+      }
+      .dark .logo-retro-effect {
+        color: #EAEAEA;
       }
     </style>
     <script>
       tailwind.config = {
+        darkMode: 'class',
         theme: {
           extend: {
             fontFamily: {
@@ -91,11 +85,21 @@
               mono: ['"Roboto Mono"', '"SF Mono"', '"Menlo"', '"Consolas"', '"Liberation Mono"', '"Courier New"', 'monospace'],
             },
             colors: {
-              'light-bg': '#F5EEDC', // retro-bg
-              'card-bg': '#FDF6E3', // retro-card
-              'dark-text': '#2C3E50', // retro-navy
+              'heading-color': 'var(--heading-color)',
+              // Light Theme
+              'light-bg': '#EBF0F5',
+              'card-bg': '#FFFFFF',
+              'light-text': '#2C3E50',
               'muted-text': '#5D6D7E',
-              'accent-blue': '#5DADE2', // retro-sky
+              'accent-blue': '#5DADE2',
+
+              // Dark Theme
+              'dark-bg': '#111111',
+              'dark-card': '#1C1C1C',
+              'dark-text': '#EAEAEA',
+              'dark-muted-text': '#888888',
+              'dark-border': '#2D2D2D',
+              'dark-accent': '#38BDF8',
               
               // Retro Palette
               'retro-bg': '#F5EEDC',
@@ -112,11 +116,11 @@
               'process-ecn2': '#14b8a6',
 
               // Action colors
-              'accent': '#2C3E50', // retro-navy
-              'accent-text': '#FDF6E3', // retro-cream
-              'danger': '#E74C3C', // retro-red
-              'danger-text': '#FDF6E3', // retro-cream
-              'success': '#22C55E', // Kept for now
+              'accent': '#2C3E50', 
+              'accent-text': '#FDF6E3',
+              'danger': '#E74C3C',
+              'danger-text': '#FDF6E3',
+              'success': '#22C55E',
             },
             backgroundImage: {
               'color-spectrum': 'linear-gradient(to bottom right, #F4A79D, #F9D884, #A1D3F4)',
@@ -124,6 +128,7 @@
             },
             boxShadow: {
               'glow': '0 0 20px 5px rgba(241, 196, 15, 0.4)',
+              'neumorphic-dark': '6px 6px 12px #0b0b0b, -6px -6px 12px #171717',
             },
             borderRadius: {
               '2xl': '1rem',
@@ -132,11 +137,16 @@
             },
             animation: {
               'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
+              'slow-spin': 'spin 30s linear infinite',
             },
             keyframes: {
               fadeInUp: {
                 '0%': { opacity: '0', transform: 'translateY(20px)' },
                 '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              spin: {
+                'from': { transform: 'rotate(0deg)' },
+                'to': { transform: 'rotate(360deg)' },
               },
             },
           }
@@ -155,8 +165,8 @@
 }
 </script>
 </head>
-  <body class="text-dark-text font-sans bg-light-bg">
+  <body class="text-light-text dark:text-dark-text font-sans bg-light-bg dark:bg-dark-bg">
     <div id="root"></div>
-    <script type="module" src="/index.tsx"></script>
+    <script type="module" src="index.tsx"></script>
   </body>
 </html>

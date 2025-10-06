@@ -10,7 +10,7 @@ interface RecipeContextType {
 }
 
 const RecipeContext = createContext<RecipeContextType | undefined>(undefined);
-const RECIPES_STORAGE_KEY = 'mileslab-recipes';
+const RECIPES_STORAGE_KEY = 'milesonfilm-recipes';
 
 export const RecipeProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [recipes, setRecipes] = useState<Recipe[]>(() => {

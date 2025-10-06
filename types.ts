@@ -10,7 +10,7 @@ export interface DevelopmentStep {
 
 export interface Recipe {
   id: string;
-  name: string;
+  name:string;
   filmStock: string;
   developer: string;
   format: FilmFormat;
@@ -35,4 +35,24 @@ export interface Developer {
   name: string;
   brand: string;
   process: Process;
+}
+
+export interface LogbookEntry {
+  id: string;
+  date: string; // The date of development
+  filmStock: string;
+  recipeId: string;
+  recipeName: string;
+  chemistryType: 'B&W' | 'Color';
+  pushPull: 'none' | 'push' | 'pull';
+  notes: string;
+}
+
+export interface User {
+  id: string;
+  name: string;
+  email: string;
+  profilePhoto?: string; // base64 string
+  favFilmStock?: string;
+  bio?: string;
 }

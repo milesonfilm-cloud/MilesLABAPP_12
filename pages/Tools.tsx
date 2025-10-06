@@ -4,7 +4,7 @@ import { Icon } from '../components/Icon';
 
 const ToolCard: React.FC<{ title: string; icon: string; children: React.ReactNode, bgClass?: string, textClass?: string }> = ({ title, icon, children, bgClass = 'bg-card-bg', textClass = 'text-dark-text' }) => {
     return (
-         <div className={`${bgClass} p-6 rounded-3xl h-full border border-gray-200/80`}>
+         <div className={`bg-white/40 backdrop-blur-xl border border-white/20 p-6 rounded-3xl h-full`}>
             <div className="flex items-center gap-3 mb-4">
                 <Icon name={icon} className={`w-6 h-6 ${textClass}`} />
                 <h2 className={`text-lg font-display tracking-widest ${textClass}`}>{title}</h2>
@@ -40,7 +40,7 @@ const TemperatureConverter: React.FC = () => {
         }
     };
     
-    const inputClass = "w-full bg-white border border-gray-200/80 rounded-2xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-accent text-dark-text text-center text-lg placeholder:text-muted-text transition-shadow";
+    const inputClass = "w-full bg-white/40 backdrop-blur-xl border border-white/20 rounded-2xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-accent text-dark-text text-center text-lg placeholder:text-muted-text/80 transition-shadow";
 
     return (
         <div className="flex items-center gap-4">
@@ -78,7 +78,7 @@ const DilutionCalculator: React.FC = () => {
         return { volumeA: vA.toFixed(1), volumeB: vB.toFixed(1) };
     }, [totalVolume, partA, partB]);
 
-    const inputClass = "w-full bg-white border border-gray-200/80 rounded-2xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-accent text-dark-text placeholder:text-muted-text transition-shadow";
+    const inputClass = "w-full bg-white/40 backdrop-blur-xl border border-white/20 rounded-2xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-accent text-dark-text placeholder:text-muted-text/80 transition-shadow";
     const smallInputClass = `${inputClass} text-center`;
 
     return (

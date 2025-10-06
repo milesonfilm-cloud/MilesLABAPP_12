@@ -1,7 +1,7 @@
 {
-  "name": "MilesLAB",
-  "short_name": "MilesLAB",
-  "description": "Your modern companion for the timeless art of film photography. MilesLAB offers a multi-step development timer, a comprehensive recipe database, essential darkroom calculators, and safety guidelines, all designed for offline use.",
+  "name": "MilesOnFilm",
+  "short_name": "MilesOnFilm",
+  "description": "Your modern companion for the timeless art of film photography. MilesOnFilm offers a multi-step development timer, a personal film logbook, essential darkroom calculators, and safety guidelines, all designed for offline use.",
   "start_url": ".",
   "display": "standalone",
   "orientation": "portrait",
@@ -9,7 +9,7 @@
   "theme_color": "#F9F9F9",
   "icons": [
     {
-      "src": "/logo.svg",
+      "src": "logo.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"

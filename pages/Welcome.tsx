@@ -1,40 +1,40 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { Icon } from '../components/Icon';
 import { MilesLogo } from '../components/Header';
-
-const photoQuotes = [
-    { quote: "The negative is the score, and the print is the performance.", author: "Ansel Adams" },
-    { quote: "Don't shoot what it looks like. Shoot what it feels like.", author: "David Alan Harvey" },
-    { quote: "In photography, there is a reality so subtle that it becomes more real than reality.", author: "Alfred Stieglitz" },
-    { quote: "For me, the camera is a sketchbook, an instrument of intuition and spontaneity.", author: "Henri Cartier-Bresson" },
-];
-
+import { Icon } from '../components/Icon';
 
 const Welcome: React.FC = () => {
-  const quote = useMemo(() => {
-    return photoQuotes[Math.floor(Math.random() * photoQuotes.length)];
-  }, []);
-
   return (
-    <div className="flex flex-col items-center justify-center text-center h-full flex-grow p-4 relative">
-      <div className="opacity-0 animate-fade-in-up" style={{ animationDelay: '100ms' }}>
-        <Icon name="logo-graphic" className="w-24 h-24 text-dark-text mx-auto" />
+    <div className="w-screen h-screen flex flex-col items-center justify-between text-center p-8 bg-light-bg dark:bg-dark-bg">
+      <div className="w-full max-w-md flex-shrink-0 pt-8">
+        <Icon name="logo-graphic" className="w-16 h-16 text-accent dark:text-dark-accent mx-auto mb-4" />
+        <MilesLogo className="text-7xl" />
+        <p className="mt-2 text-muted-text dark:text-dark-muted-text">Your Modern Analog Companion</p>
       </div>
-      <div className="opacity-0 animate-fade-in-up" style={{ animationDelay: '300ms' }}>
-        <MilesLogo className="text-5xl mt-6" />
+      
+      <div className="flex-grow flex items-center justify-center w-full">
+        <div className="max-w-md w-full animate-fade-in-up">
+            <h1 className="text-3xl font-display tracking-wider text-light-text dark:text-dark-text mb-2">Welcome</h1>
+            <p className="text-muted-text dark:text-dark-muted-text mb-8">Join the community to save recipes, log your film, and more.</p>
+
+            <div className="space-y-4">
+                 <Link
+                  to="/register"
+                  className="block bg-accent text-accent-text dark:bg-dark-accent dark:text-dark-bg font-display tracking-wider py-4 px-5 rounded-3xl active:scale-95 transition-all duration-300 text-lg w-full hover:shadow-lg"
+                >
+                  Create Account
+                </Link>
+                 <Link
+                  to="/login"
+                  className="block bg-white/60 dark:bg-dark-card font-display tracking-wider text-light-text dark:text-dark-text py-4 px-5 rounded-3xl active:scale-95 transition-all duration-300 text-lg w-full"
+                >
+                  Log In
+                </Link>
+            </div>
+        </div>
       </div>
-      <div className="mt-8 w-full max-w-xs opacity-0 animate-fade-in-up" style={{ animationDelay: '500ms' }}>
-        <Link
-          to="/home"
-          className="block bg-accent text-accent-text font-display tracking-wider py-2 px-5 rounded-3xl active:scale-95 transition-all duration-300 text-sm w-full hover:shadow-glow"
-        >
-          Enter the Darkroom
-        </Link>
-      </div>
-       <div className="mt-12 w-full max-w-md opacity-0 animate-fade-in-up" style={{ animationDelay: '700ms' }}>
-        <p className="text-sm text-dark-text italic">"{quote.quote}"</p>
-        <p className="text-xs text-muted-text text-right mt-2">- {quote.author}</p>
+      <div className="flex-shrink-0 pb-4">
+        <p className="text-xs text-muted-text dark:text-dark-muted-text">Film is not dead.</p>
       </div>
     </div>
   );

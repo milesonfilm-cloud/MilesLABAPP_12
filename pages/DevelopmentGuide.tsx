@@ -44,8 +44,8 @@ const DevelopmentGuide: React.FC = () => {
   return (
     <div>
       <div className="text-center mb-8">
-        <h1 className="text-4xl font-display tracking-wider text-dark-text">Development Guide</h1>
-        <p className="mt-1 text-muted-text">Find the perfect development recipe for your film.</p>
+        <h1 className="text-4xl font-display tracking-wider text-heading-color">Development Guide</h1>
+        <p className="mt-1 text-muted-text dark:text-dark-muted-text">Find the perfect development recipe for your film.</p>
       </div>
 
       <div className="flex flex-col md:flex-row gap-4 mb-8">
@@ -54,14 +54,14 @@ const DevelopmentGuide: React.FC = () => {
             placeholder="Search recipes..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-card-bg border border-gray-200/80 rounded-2xl py-3 px-5 focus:outline-none focus:ring-2 focus:ring-accent text-dark-text transition-shadow placeholder:text-muted-text"
+            className="w-full bg-white/40 dark:bg-dark-card backdrop-blur-xl border border-white/20 dark:border-dark-border rounded-2xl py-3 px-5 focus:outline-none focus:ring-2 focus:ring-accent dark:focus:ring-dark-accent text-light-text dark:text-dark-text transition-shadow placeholder:text-muted-text/80 dark:placeholder:text-dark-muted-text/80"
         />
         <button
             onClick={() => setShowFavorites(!showFavorites)}
             className={`w-full md:w-auto flex-shrink-0 flex items-center justify-center gap-2 px-5 py-3 rounded-2xl font-medium transition-colors duration-150 ${
                 showFavorites
                 ? 'text-retro-yellow bg-retro-yellow/10 border border-retro-yellow/20'
-                : 'text-dark-text bg-card-bg border border-gray-200/80 hover:bg-white'
+                : 'text-light-text dark:text-dark-text bg-white/40 dark:bg-dark-card backdrop-blur-xl border border-white/20 dark:border-dark-border hover:bg-white/60 dark:hover:bg-dark-border'
             }`}
         >
             <Icon name={showFavorites ? "star-filled" : "star"} className={`w-5 h-5 ${showFavorites ? 'text-retro-yellow' : ''}`} />
@@ -69,7 +69,7 @@ const DevelopmentGuide: React.FC = () => {
         </button>
         <Link
             to="/create"
-            className="w-full md:w-auto flex-shrink-0 flex items-center justify-center gap-2 px-5 py-3 rounded-2xl font-medium transition-all duration-150 bg-accent text-accent-text hover:bg-accent/80 active:scale-95"
+            className="w-full md:w-auto flex-shrink-0 flex items-center justify-center gap-2 px-5 py-3 rounded-2xl font-medium transition-all duration-150 bg-accent text-accent-text hover:bg-accent/80 active:scale-95 dark:bg-dark-accent dark:text-dark-bg"
         >
             <Icon name="add" className="w-5 h-5" />
             <span>Create Recipe</span>
@@ -82,29 +82,29 @@ const DevelopmentGuide: React.FC = () => {
             const isColorProcess = recipe.process === 'C-41' || recipe.process === 'E-6' || recipe.process === 'ECN-2';
             const isBwProcess = recipe.process === 'B&W';
 
-            let cardClasses = 'bg-card-bg border-gray-200/80';
-            let textClasses = 'text-dark-text';
-            let mutedTextClasses = 'text-muted-text';
-            let editButtonClasses = 'text-dark-text bg-white/60 hover:bg-white';
-            let favoriteIconClasses = 'text-muted-text hover:text-retro-yellow';
+            let cardClasses = 'bg-card-bg dark:bg-dark-card border-gray-200/80 dark:border-none';
+            let textClasses = 'text-light-text dark:text-dark-text';
+            let mutedTextClasses = 'text-muted-text dark:text-dark-muted-text';
+            let editButtonClasses = 'text-light-text bg-white/60 hover:bg-white dark:text-dark-text dark:bg-dark-border dark:hover:bg-dark-border/60';
+            let favoriteIconClasses = 'text-muted-text dark:text-dark-muted-text hover:text-retro-yellow';
 
             if (isBwProcess) {
                 cardClasses = 'bg-bw-spectrum';
                 textClasses = 'text-retro-cream';
                 mutedTextClasses = 'text-gray-300';
-                editButtonClasses = 'text-retro-cream bg-gray-700/60 hover:bg-gray-700';
+                editButtonClasses = 'text-retro-cream bg-gray-700/60 hover:bg-gray-700 dark:bg-gray-800/60 dark:hover:bg-gray-800';
                 favoriteIconClasses = 'text-gray-300 hover:text-retro-yellow';
             } else if (isColorProcess) {
                 cardClasses = 'bg-color-spectrum';
-                textClasses = 'text-dark-text';
+                textClasses = 'text-light-text';
                 mutedTextClasses = 'text-muted-text';
-                editButtonClasses = 'text-dark-text bg-white/60 hover:bg-white';
+                editButtonClasses = 'text-light-text bg-white/60 hover:bg-white';
                 favoriteIconClasses = 'text-muted-text hover:text-retro-yellow';
             }
             
             return (
               <div key={recipe.id} 
-                className={`rounded-3xl p-5 flex flex-col justify-between cursor-pointer hover:-translate-y-1 active:scale-95 transition-all duration-200 ${cardClasses}`}
+                className={`rounded-3xl p-5 flex flex-col justify-between cursor-pointer hover:-translate-y-1 active:scale-95 transition-all duration-200 dark:shadow-neumorphic-dark ${cardClasses}`}
                 onClick={() => navigate(`/process/${recipe.id}`)}
               >
                 <div>
@@ -119,7 +119,7 @@ const DevelopmentGuide: React.FC = () => {
                 </div>
                 <div className="mt-6 flex items-end justify-between">
                     <div className={`text-sm flex items-center gap-2 ${mutedTextClasses}`}>
-                      {isColorProcess && <div className={`w-2.5 h-2.5 rounded-full ${isBwProcess ? 'bg-white/50' : 'bg-dark-text/50'}`}></div>}
+                      {isColorProcess && <div className={`w-2.5 h-2.5 rounded-full ${isBwProcess ? 'bg-white/50' : 'bg-light-text/50'}`}></div>}
                       <span>{recipe.process} &bull; {recipe.format}</span>
                     </div>
                     <button
@@ -134,8 +134,8 @@ const DevelopmentGuide: React.FC = () => {
             );
           })
         ) : (
-          <div className="col-span-full text-center py-16 bg-card-bg rounded-3xl border border-gray-200/80">
-            <p className="text-muted-text">No recipes found. Try adjusting your search or filters.</p>
+          <div className="col-span-full text-center py-16 bg-white/40 dark:bg-dark-card backdrop-blur-xl border border-white/20 dark:border-dark-border rounded-3xl">
+            <p className="text-muted-text dark:text-dark-muted-text">No recipes found. Try adjusting your search or filters.</p>
           </div>
         )}
       </div>

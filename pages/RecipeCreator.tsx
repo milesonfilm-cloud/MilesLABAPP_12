@@ -51,20 +51,20 @@ const ImportModal: React.FC<{
     if(!isOpen) return null;
     return (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-            <div className="bg-white rounded-3xl w-full max-w-md max-h-[80vh] flex flex-col border border-gray-300">
-                <div className="p-4 border-b border-gray-200 flex justify-between items-center">
-                    <h3 className="text-lg font-bold text-dark-text">Import Recipe Data</h3>
-                    <button onClick={onClose} className="p-2 rounded-full bg-card-bg hover:bg-gray-200 transition-colors">
-                        <Icon name="close" className="w-5 h-5 text-dark-text" />
+            <div className="bg-white/40 dark:bg-dark-card backdrop-blur-xl border border-white/20 dark:border-dark-border rounded-3xl w-full max-w-md max-h-[80vh] flex flex-col">
+                <div className="p-4 border-b border-white/20 dark:border-dark-border flex justify-between items-center">
+                    <h3 className="text-lg font-bold text-light-text dark:text-dark-text">Import Recipe Data</h3>
+                    <button onClick={onClose} className="p-2 rounded-full bg-white/40 dark:bg-dark-border hover:bg-white/60 dark:hover:bg-dark-border/80 transition-colors">
+                        <Icon name="close" className="w-5 h-5 text-light-text dark:text-dark-text" />
                     </button>
                 </div>
                 <div className="overflow-y-auto p-4">
                     <ul className="space-y-2">
                         {recipes.map(recipe => (
                             <li key={recipe.id}>
-                                <button onClick={() => onSelect(recipe)} className="w-full text-left p-3 rounded-2xl hover:bg-card-bg transition-colors">
-                                    <p className="font-bold text-dark-text">{recipe.name}</p>
-                                    <p className="text-sm text-muted-text">{recipe.filmStock} / {recipe.developer}</p>
+                                <button onClick={() => onSelect(recipe)} className="w-full text-left p-3 rounded-2xl hover:bg-white/40 dark:hover:bg-dark-border transition-colors">
+                                    <p className="font-bold text-light-text dark:text-dark-text">{recipe.name}</p>
+                                    <p className="text-sm text-muted-text dark:text-dark-muted-text">{recipe.filmStock} / {recipe.developer}</p>
                                 </button>
                             </li>
                         ))}
@@ -222,16 +222,16 @@ const RecipeCreator: React.FC = () => {
     navigate('/develop');
   };
 
-  const inputClass = "w-full bg-white border border-gray-200/80 rounded-2xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-accent text-dark-text placeholder:text-muted-text transition-shadow";
+  const inputClass = "w-full bg-white/40 dark:bg-dark-card backdrop-blur-xl border border-white/20 dark:border-dark-border rounded-2xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-accent dark:focus:ring-dark-accent text-light-text dark:text-dark-text placeholder:text-muted-text/80 dark:placeholder:text-dark-muted-text/80 transition-shadow";
   const selectClass = `${inputClass} appearance-none`;
-  const labelClass = "block text-sm font-medium text-muted-text mb-2 uppercase tracking-wider pl-4";
+  const labelClass = "block text-sm font-medium text-muted-text dark:text-dark-muted-text mb-2 uppercase tracking-wider pl-4";
   
   return (
     <div className="max-w-4xl mx-auto">
       <ImportModal isOpen={isImportModalOpen} onClose={() => setIsImportModalOpen(false)} onSelect={handleImportSelect} recipes={recipes} />
       <div className="text-center mb-10">
-        <h1 className="text-4xl font-display tracking-wider text-dark-text">{isEditMode ? 'Edit Recipe' : 'Create Recipe'}</h1>
-        <p className="mt-1 text-muted-text">
+        <h1 className="text-4xl font-display tracking-wider text-light-text dark:text-dark-text">{isEditMode ? 'Edit Recipe' : 'Create Recipe'}</h1>
+        <p className="mt-1 text-muted-text dark:text-dark-muted-text">
           {isEditMode ? 'Modify your existing process.' : 'Define your own development process.'}
         </p>
       </div>
@@ -241,7 +241,7 @@ const RecipeCreator: React.FC = () => {
                <button 
                 type="button" 
                 onClick={() => setIsImportModalOpen(true)}
-                className="bg-card-bg border border-gray-200/80 text-dark-text font-semibold py-3 px-6 rounded-2xl hover:bg-white active:scale-95 transition-all duration-150 flex items-center gap-2 mx-auto"
+                className="bg-white/40 dark:bg-dark-card backdrop-blur-xl border border-white/20 dark:border-dark-border text-light-text dark:text-dark-text font-semibold py-3 px-6 rounded-2xl hover:bg-white/60 dark:hover:bg-dark-border active:scale-95 transition-all duration-150 flex items-center gap-2 mx-auto"
                 >
                    <Icon name="import" className="w-5 h-5" />
                    Import From Recipe
@@ -250,8 +250,8 @@ const RecipeCreator: React.FC = () => {
       )}
 
       <form onSubmit={handleSubmit} className="space-y-6">
-        <div className="bg-card-bg p-6 rounded-3xl border border-gray-200/80">
-          <h2 className="text-lg font-display tracking-widest text-dark-text mb-4">Details</h2>
+        <div className="bg-white/40 dark:bg-dark-card/50 backdrop-blur-xl border border-white/20 dark:border-dark-border p-6 rounded-3xl">
+          <h2 className="text-lg font-display tracking-widest text-light-text dark:text-dark-text mb-4">Details</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
               <label htmlFor="name" className={labelClass}>Name *</label>
@@ -298,8 +298,8 @@ const RecipeCreator: React.FC = () => {
           </div>
         </div>
 
-        <div className="bg-card-bg p-6 rounded-3xl border border-gray-200/80">
-            <h2 className="text-lg font-display tracking-widest text-dark-text mb-4">Steps</h2>
+        <div className="bg-white/40 dark:bg-dark-card/50 backdrop-blur-xl border border-white/20 dark:border-dark-border p-6 rounded-3xl">
+            <h2 className="text-lg font-display tracking-widest text-light-text dark:text-dark-text mb-4">Steps</h2>
             <div className="space-y-4">
                 {steps.map((step, index) => (
                 <div key={index} className="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr_auto] sm:items-end gap-x-4 gap-y-2 p-2 rounded-2xl">
@@ -322,21 +322,21 @@ const RecipeCreator: React.FC = () => {
                     </div>
 
                     <div className="flex-shrink-0 self-center sm:self-end sm:pb-1">
-                        <button type="button" onClick={() => removeStep(index)} className="p-3 rounded-2xl text-danger bg-white hover:bg-gray-100 active:scale-95 transition-all">
+                        <button type="button" onClick={() => removeStep(index)} className="p-3 rounded-2xl text-danger bg-white/40 dark:bg-dark-card hover:bg-white/60 dark:hover:bg-dark-border active:scale-95 transition-all">
                             <Icon name="trash" className="w-5 h-5"/>
                         </button>
                     </div>
                 </div>
                 ))}
             </div>
-            <button type="button" onClick={addStep} className="mt-4 flex items-center gap-2 text-dark-text font-medium px-4 py-2 rounded-2xl bg-white hover:bg-gray-100 active:scale-95 transition-all">
+            <button type="button" onClick={addStep} className="mt-4 flex items-center gap-2 text-light-text dark:text-dark-text font-medium px-4 py-2 rounded-2xl bg-white/40 dark:bg-dark-card hover:bg-white/60 dark:hover:bg-dark-border active:scale-95 transition-all">
                 <Icon name="add" className="w-5 h-5"/>
                 Add Step
             </button>
         </div>
 
         <div className="text-right">
-            <button type="submit" className="bg-accent text-accent-text font-bold py-4 px-10 rounded-2xl active:scale-95 transition-transform duration-150 text-lg">
+            <button type="submit" className="bg-accent text-accent-text dark:bg-dark-accent dark:text-dark-bg font-bold py-4 px-10 rounded-2xl active:scale-95 transition-transform duration-150 text-lg">
                 {isEditMode ? 'Save Changes' : 'Save Recipe'}
             </button>
         </div>
